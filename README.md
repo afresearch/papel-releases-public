@@ -1,0 +1,64 @@
+# Papel releases
+
+Papel is downloaded from [papel.page/download](https://papel.page/download). This repository
+holds, apart from that site, what you need to check that a download is the file we signed:
+the release public key, and each release's checksums and signatures.
+
+## The release public key
+
+```
+8abbf064b00dd9d4e7da68d7e7205740558d575f288e2f53b16e20e19d34f177
+```
+
+This is an Ed25519 public key, in hex. The same key is in
+[`release-public-key.pem`](release-public-key.pem), the form OpenSSL reads. It is the key's
+fingerprint wherever papel.page shows one. If the two ever differ, trust this repository and
+write to the address on [papel.page/support](https://papel.page/support).
+
+## Releases
+
+| Version | File | SHA-256 |
+|---|---|---|
+| 1.0.0 | `Papel.dmg` (Mac) | `df1b0fb05fa6d05779a51e7945653f97d74e9c360500415a8afc9da968bfc875` |
+| 1.0.0 | `Papel-x86_64.AppImage` (Linux) | `b75021e98590d397645dd6b10bd5c78632b45797373df071d914bc4b634e4337` |
+
+Each release's `.sha256` and `.sig` files are under [`releases/`](releases).
+
+## Checking a download
+
+You need OpenSSL 3.0 or newer. Run these in the folder that holds the download and this
+repository's `release-public-key.pem` and the file's `.sig`. The example is the Linux image;
+for the Mac, use `Papel.dmg` and, if `sha256sum` is not installed, `shasum -a 256` in its
+place.
+
+1. Compute the file's SHA-256 and compare it with the table above:
+
+   ```
+   sha256sum Papel-x86_64.AppImage
+   ```
+
+2. Rebuild the line that was signed. It is `papel-release-v1`, the file name, the version and
+   the SHA-256, separated by single spaces, with no line ending:
+
+   ```
+   printf 'papel-release-v1 %s %s %s' Papel-x86_64.AppImage 1.0.0 \
+       "$(sha256sum Papel-x86_64.AppImage | cut -d' ' -f1)" > line.txt
+   ```
+
+3. Verify the signature over that line:
+
+   ```
+   openssl pkeyutl -verify -pubin -inkey release-public-key.pem -rawin \
+       -in line.txt -sigfile Papel-x86_64.AppImage.sig
+   ```
+
+   `Signature Verified Successfully` means the file is the one we signed. Anything else
+   means it is not: do not open it.
+
+On a Mac, macOS also checks the download itself: every Papel for Mac is signed with our
+Developer ID and notarized by Apple.
+
+## If the key changes
+
+The key changes only if it is lost or exposed. A new key is added here and on papel.page in
+the same release, and the old key stays in this file, marked as replaced, with the date.
