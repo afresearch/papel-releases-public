@@ -21,6 +21,8 @@ write to the address on [papel.page/support](https://papel.page/support).
 |---|---|---|
 | 1.0.0 | `Papel.dmg` (Mac) | `df1b0fb05fa6d05779a51e7945653f97d74e9c360500415a8afc9da968bfc875` |
 | 1.0.0 | `Papel-x86_64.AppImage` (Linux) | `b75021e98590d397645dd6b10bd5c78632b45797373df071d914bc4b634e4337` |
+| 1.0.1 | `Papel.dmg` (Mac) | `05be70c661c68f5c34ce19dd21d5299de11ca78dc231786abfbe98db697f9d3b` |
+| 1.0.1 | `Papel-x86_64.AppImage` (Linux) | `553f9ab14d306e0dd8808a388521c12d929b2d7835f518023b17f9796b433dc8` |
 
 Each release's `.sha256` and `.sig` files are under [`releases/`](releases).
 
@@ -41,7 +43,7 @@ place.
    the SHA-256, separated by single spaces, with no line ending:
 
    ```
-   printf 'papel-release-v1 %s %s %s' Papel-x86_64.AppImage 1.0.0 \
+   printf 'papel-release-v1 %s %s %s' Papel-x86_64.AppImage 1.0.1 \
        "$(sha256sum Papel-x86_64.AppImage | cut -d' ' -f1)" > line.txt
    ```
 
