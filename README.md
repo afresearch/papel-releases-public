@@ -25,35 +25,36 @@ write to the address on [papel.page/support](https://papel.page/support).
 | 1.0.1 | `Papel-x86_64.AppImage` (Linux) | `553f9ab14d306e0dd8808a388521c12d929b2d7835f518023b17f9796b433dc8` |
 | 1.0.2 | `Papel.dmg` (Mac) | `98d69b71913bd9cd10e787464ddee6a9390f75bd203a43dabcf77fde4b51b19e` |
 | 1.0.2 | `Papel-x86_64.AppImage` (Linux) | `445e713f9cda538f89113abc5886032bde5d005bd78c1735a82d896edccbd4f1` |
+| 1.0.2 | `Papel-Linux.tar.gz` (Linux) | `2c830edc4192fa5c926765ef527d6a514246331a93a9f6bbfb574e259a04a0af` |
 
 Each release's `.sha256` and `.sig` files are under [`releases/`](releases).
 
 ## Checking a download
 
 You need OpenSSL 3.0 or newer. Run these in the folder that holds the download and this
-repository's `release-public-key.pem` and the file's `.sig`. The example is the Linux image;
+repository's `release-public-key.pem` and the file's `.sig`. The example is the Linux download;
 for the Mac, use `Papel.dmg` and, if `sha256sum` is not installed, `shasum -a 256` in its
 place.
 
 1. Compute the file's SHA-256 and compare it with the table above:
 
    ```
-   sha256sum Papel-x86_64.AppImage
+   sha256sum Papel-Linux.tar.gz
    ```
 
 2. Rebuild the line that was signed. It is `papel-release-v1`, the file name, the version and
    the SHA-256, separated by single spaces, with no line ending:
 
    ```
-   printf 'papel-release-v1 %s %s %s' Papel-x86_64.AppImage 1.0.2 \
-       "$(sha256sum Papel-x86_64.AppImage | cut -d' ' -f1)" > line.txt
+   printf 'papel-release-v1 %s %s %s' Papel-Linux.tar.gz 1.0.2 \
+       "$(sha256sum Papel-Linux.tar.gz | cut -d' ' -f1)" > line.txt
    ```
 
 3. Verify the signature over that line:
 
    ```
    openssl pkeyutl -verify -pubin -inkey release-public-key.pem -rawin \
-       -in line.txt -sigfile Papel-x86_64.AppImage.sig
+       -in line.txt -sigfile Papel-Linux.tar.gz.sig
    ```
 
    `Signature Verified Successfully` means the file is the one we signed. Anything else
