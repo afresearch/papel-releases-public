@@ -29,6 +29,9 @@ write to the address on [papel.page/support](https://papel.page/support).
 | 1.0.3 | `Papel.dmg` (Mac) | `8fb5d9c138c062b0c6f136a67ab743ebb14beb4c868d0e2bb5eb586b6d6f9822` |
 | 1.0.3 | `Papel-Linux.tar.gz` (Linux) | `311a87ecbd544219558a1931f9fbe4ec03fd746347a1bcbe50830458dff8162c` |
 | 1.0.3 | `Papel-x86_64.AppImage` (Linux, inside the installer) | `69cf4c71ca720207dfca6f694e2391f187f10afd0576cb42671a5a2f8131213c` |
+| 1.0.4 | `Papel.dmg` (Mac) | `6fa38e16b1e946eb3c514e46e0ce23b5e5effbdc5e7ca235b666317686db5c35` |
+| 1.0.4 | `Papel-Linux.tar.gz` (Linux) | `65ffd71c8b6aa0f676108d7c03e2386b11e1ca38d1dd8ccab13c04d2b693d551` |
+| 1.0.4 | `Papel-x86_64.AppImage` (Linux, inside the installer) | `d7cb40c75c56ccb2b828296b702b1c85c08d4745706c0ac8c890788c61f980a1` |
 
 Each release's `.sha256` and `.sig` files are under [`releases/`](releases).
 
@@ -49,7 +52,7 @@ place.
    the SHA-256, separated by single spaces, with no line ending:
 
    ```
-   printf 'papel-release-v1 %s %s %s' Papel-Linux.tar.gz 1.0.3 \
+   printf 'papel-release-v1 %s %s %s' Papel-Linux.tar.gz 1.0.4 \
        "$(sha256sum Papel-Linux.tar.gz | cut -d' ' -f1)" > line.txt
    ```
 
